@@ -24,9 +24,9 @@ type SeoCopy = Record<SiteLanguage, { title: string; description: string }>;
 
 const seoCopy: Record<PublicPagePath, SeoCopy> = {
   "/": {
-    es: { title: "Langia | Idiomas para empresas y personas", description: "Capacita a tu equipo o estudia por tu cuenta con profesores en vivo. Inglés, español, francés y portugués para tu trabajo y tus metas." },
-    pt: { title: "Langia | Idiomas para empresas e pessoas", description: "Capacite sua equipe ou estude por conta própria com professores ao vivo. Inglês, espanhol, francês e português para seu trabalho e seus objetivos." },
-    en: { title: "Langia | Language training for teams and individuals", description: "Live language classes for companies and individuals. Learn English, Spanish, French or Portuguese with a teacher who understands your industry and goals." },
+    es: { title: "Langia | Clases de idiomas para ti y tu equipo", description: "Aprende inglés, español, francés o portugués en clases en vivo. Elige un programa para tus metas o diseña con nosotros un plan para tu empresa." },
+    pt: { title: "Langia | Aulas de idiomas para você e sua equipe", description: "Aprenda inglês, espanhol, francês ou português em aulas ao vivo. Escolha um programa para seus objetivos ou crie com a gente um plano para sua empresa." },
+    en: { title: "Langia | Language classes for you and your team", description: "Learn English, Spanish, French or Portuguese in live classes. Choose a program for your goals or work with us to design training for your company." },
   },
   "/about": {
     es: { title: "Sobre Langia | Aprendizaje humano con apoyo de IA", description: "Conoce cómo Langia combina enseñanza en vivo, orientación humana y tecnología útil para aprender idiomas con claridad." },

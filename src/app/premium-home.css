@@ -147,9 +147,14 @@ body:has(.l-drawer[open]) { overflow: hidden; }
   font-family: Georgia, "Times New Roman", "Liberation Serif", serif; font-style: italic;
   font-size: 1.135em; line-height: .99; font-weight: 400; letter-spacing: -.054em; color: #006be0;
 }
+.l-hero h1:lang(en) em { font-size: 1.025em; }
+.l-hero h1:lang(pt) em { font-size: 1.08em; }
 :lang(es) .l-hero h1, :lang(pt) .l-hero h1 { font-size: clamp(3.55rem,5.9vw,6.4rem); }
 .l-description { margin-top: clamp(20px,1.72vw,32px); max-width: min(90%,28em); font-size: clamp(1.04rem,1.35vw,1.39rem); line-height: 1.55; color: #2e465d; font-weight: 500; }
-.l-hero .l-actions { margin-top: clamp(24px,2.2vw,40px); }
+.l-hero .l-actions {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch;
+  width: fit-content; max-width: 100%; margin-top: clamp(24px,2.2vw,40px);
+}
 .l-languages { display: flex; align-items: center; gap: clamp(18px,2.05vw,33px); margin-top: clamp(32px,3vw,50px); }
 .l-languages li { display: inline-flex; align-items: center; gap: 9px; font-size: clamp(.84rem,1vw,1rem); font-weight: 600; }
 .l-languages svg { border-radius: 50%; box-shadow: 0 0 0 1px #08223a10; }
@@ -232,7 +237,7 @@ body:has(.l-drawer[open]) { overflow: hidden; }
   .l-hero h1 { font-size: clamp(2rem,9.9vw,4.3rem); margin: .45em 0 0; }
   :lang(es) .l-hero h1, :lang(pt) .l-hero h1 { font-size: clamp(2rem,10.2vw,4.5rem); }
   .l-hero .l-description { font-size: clamp(.96rem,3.8vw,1.12rem); max-width: min(100%,29em); margin: 18px auto 0; line-height: 1.55; text-wrap: pretty; }
-  .l-hero .l-actions { justify-content: center; gap: 10px; margin-top: 24px; }
+  .l-hero .l-actions { margin: 24px auto 0; gap: 10px; }
   .l-hero .l-action { font-size: clamp(.8rem,3.24vw,.96rem); padding: 0 1.15em; gap: .55em; min-height: 49px; }
   .l-languages { justify-content: center; margin-block: 23px 11px; gap: 4vw; }
   .l-languages li { font-size: clamp(.67rem,2.74vw,.8rem); }

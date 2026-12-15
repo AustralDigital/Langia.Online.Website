@@ -103,8 +103,8 @@ export function SiteNavbar({ language: initial, primaryCta }: {
     <div className="l-wrap l-headrow">
       {logo}
       <nav aria-label={menu} className="l-desktop">
-        <Link href="/corporate" aria-current={rest === "/corporate" ? "page" : undefined} onClick={dismiss}>{business}</Link>
         {dropdown("program-options", copy.programs, links(copy.programsMenu.items))}
+        <Link href="/corporate" aria-current={rest === "/corporate" ? "page" : undefined} onClick={dismiss}>{business}</Link>
         <Link href={methodLink} onClick={dismiss}>{method}</Link>
         {dropdown("resources", copy.resources, links(items))}
       </nav>
@@ -122,8 +122,8 @@ export function SiteNavbar({ language: initial, primaryCta }: {
           <button className="l-menu" type="button" aria-label={copy.closeMenuLabel} onClick={dismiss}><Icon name="close" /></button>
         </div>
         <nav aria-label={menu}>
-          <Link href="/corporate" onClick={dismiss}>{business}<Icon name="diagonal"/></Link>
           <details><summary>{copy.programs}<Icon name="plus"/></summary>{links(copy.programsMenu.items)}</details>
+          <Link href="/corporate" onClick={dismiss}>{business}<Icon name="diagonal"/></Link>
           <Link href={methodLink} onClick={dismiss}>{method}<Icon name="diagonal"/></Link>
           <details><summary>{copy.resources}<Icon name="plus"/></summary>{links(items)}</details>
           <Link href="/contact" onClick={dismiss}>{contact}<Icon name="diagonal"/></Link>

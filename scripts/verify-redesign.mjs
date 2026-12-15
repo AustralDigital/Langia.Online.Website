@@ -40,6 +40,10 @@ async function run(language) {
       await document.fonts.ready;
       await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     });
+    // Reduced motion still enables brief transitions when crossing a breakpoint.
+    await page.waitForFunction(() => !document.getAnimations().some(
+      animation => animation instanceof CSSTransition && animation.playState === "running"
+    ));
   }
 
   for (const route of routes) {
@@ -66,6 +70,13 @@ async function run(language) {
             problems.push("greeting collision");
           const font = parseFloat(getComputedStyle(headline).fontSize);
           if(headline.clientHeight/font > 2.7) problems.push("wrapped title");
+          const actions = [...document.querySelectorAll(".l-hero .l-actions a")];
+          const [learners, companies] = actions.map(a => a.getBoundingClientRect());
+          if (actions.length !== 2 || learners.top !== companies.top ||
+              Math.abs(learners.width - companies.width) > 1 || learners.height !== companies.height)
+            problems.push("unequal audience buttons");
+          if (actions.some(a => a.scrollWidth > a.clientWidth + 1 || a.clientHeight < 44))
+            problems.push("clipped or undersized audience button");
         }
         return problems;
       });
@@ -82,8 +93,10 @@ async function run(language) {
   await page.locator("#program-options").waitFor({state:"visible"});
   await page.keyboard.press("Escape");
   assert.equal(await programs.getAttribute("aria-expanded"), "false");
-  await page.locator(".l-hero .l-action--glass").click();
+  await page.locator('.l-hero a[href="#programs"]').click();
   await page.waitForURL(url("#programs"));
+  await page.locator("#programs").waitFor({state:"visible"});
+  assert.equal(await page.locator("#programs .l-track > a").count(), 4);
   await page.locator(".l-questions summary").first().click();
   await page.locator(".l-questions details[open] p").waitFor();
   const answers = page.locator(".l-lesson [role=group] button");
@@ -104,7 +117,7 @@ async function run(language) {
   await page.locator("dialog").waitFor({state:"hidden"});
   await page.locator(".l-slide-actions button").last().click();
   await page.waitForFunction(() => document.querySelector(".l-track").scrollLeft > 0);
-  await page.locator(".l-hero .l-action--blue").click();
+  await page.locator('.l-hero a[href$="/corporate"]').click();
   await page.waitForURL(url("/corporate"));
   const services = ["corporate", "translation", "localization", "interpreting"];
   for (const [index, service] of services.entries()) {

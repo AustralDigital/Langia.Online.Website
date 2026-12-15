@@ -39,12 +39,12 @@ export function PremiumHero({ copy }: { copy: PremiumHomeCopy["hero"] }) {
           <p className="l-kicker"><Wave /> Langia Language Solutions</p>
           <h1 id="home-title">
             <span>{copy.headline} </span>
-            <span>{copy.lead && `${copy.lead} `}<em>{copy.focus}</em></span>
+            <span><em>{copy.focus}</em></span>
           </h1>
           <p className="l-description">{copy.body}</p>
           <div className="l-actions">
-            <Action href="/corporate">{copy.primary}</Action>
-            <Action href="#programs" tone="glass" icon="down">{copy.secondary}</Action>
+            <Action href="#programs">{copy.learners}</Action>
+            <Action href="/corporate" tone="ink">{copy.companies}</Action>
           </div>
           <ul className="l-languages">
             {copy.languages.map((label, i) => <li key={label}>

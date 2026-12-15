@@ -3,9 +3,9 @@ import type { SiteLanguage } from "@/lib/language";
 const en = {
   skip: "Skip to content",
   hero: {
-    headline: "Language training", lead: "for", focus: "global teams.",
-    body: "Live language classes for companies and individuals, tailored to your industry, your level and your goals.",
-    primary: "Train your team", secondary: "Explore programs",
+    headline: "Languages for", focus: "you and your team.",
+    body: "Practice with a teacher in live classes built around your next trip, job interview or client meeting.",
+    learners: "For learners", companies: "For companies",
     languages: ["English", "Spanish", "French", "Portuguese"],
     caption: "Where our learners work",
   },
@@ -33,8 +33,8 @@ const en = {
     ],
   },
   method: {
-    title: "One client call. A whole lesson.",
-    body: "In a live class, your teacher can turn a tricky moment at work into a role-play. Langia TailorED uses your goals, lesson history and feedback to help your teacher plan what to practice next.",
+    title: "What would you say?",
+    body: "Choose a conversation you want to practice. Your teacher plays the other person, gives you feedback and uses Langia TailorED to plan your next lesson.",
     action: "How we teach", label: "Try a lesson", level: "Business English · B1",
     prompt: "Your client needs a delivery date. You have to check with the team first. How do you set a clear expectation?",
     feedback: [
@@ -48,8 +48,8 @@ const en = {
   faq: {
     title: "Good to know", label: "Common questions", cta: "Talk to us",
     items: [
-      ["How does a company get started?", "Tell us how many people are involved, which languages they need and when they use them. We’ll propose a format, schedule and budget for your team."],
-      ["Can I join on my own?", "Yes. You can take live classes, practice conversation or prepare for an exam. We’ll help you choose based on your starting level and goals."],
+      ["Which program is right for me?", "Choose Langia Online for step-by-step lessons, Talkin’ Club for conversation or Test Prep for an exam. Kids & Teens offers classes for younger learners."],
+      ["How do I get my team started?", "Tell us how many people are involved, which languages they need and when they use them. We’ll propose a format, schedule and budget for your team."],
       ["Which languages do you teach?", "We offer English, Spanish, French and Portuguese. Ask us which formats and times are available for your language."],
       ["Who teaches the classes?", "A teacher leads every class and gives you feedback. Our AI-assisted platform helps the teacher prepare lessons and personalize practice between sessions."],
       ["Do you offer in-person training?", "Corporate programs can be online, on-site or hybrid, depending on location, group size and availability."],
@@ -63,9 +63,9 @@ export type PremiumHomeCopy = typeof en;
 const es: PremiumHomeCopy = {
   skip: "Saltar al contenido",
   hero: {
-    headline: "Idiomas para", lead: "", focus: "equipos globales.",
-    body: "Clases de idiomas en vivo para empresas y personas, adaptadas a tu sector, tu nivel y tus objetivos.",
-    primary: "Capacita a tu equipo", secondary: "Ver programas",
+    headline: "Idiomas para", focus: "ti y tu equipo.",
+    body: "En clases en vivo, tu profesor te ayuda a prepararte para un viaje, una entrevista de trabajo o una reunión con clientes.",
+    learners: "Para ti", companies: "Para empresas",
     languages: ["Inglés", "Español", "Francés", "Portugués"],
     caption: "Dónde trabajan nuestros estudiantes",
   },
@@ -93,8 +93,8 @@ const es: PremiumHomeCopy = {
     ],
   },
   method: {
-    title: "Una llamada con un cliente se convierte en una clase.",
-    body: "Tu profesor recrea contigo una situación difícil del trabajo. Langia TailorED le ayuda a elegir la próxima práctica según tus metas, tus clases anteriores y los comentarios que has recibido.",
+    title: "¿Qué dirías tú?",
+    body: "Elige una conversación que quieras practicar en clase. Tu profesor hace el papel de la otra persona, te da sugerencias y usa Langia TailorED para preparar la siguiente clase.",
     action: "Cómo enseñamos", label: "Prueba una clase", level: "Inglés de negocios · B1",
     prompt: "Un cliente te pide una fecha de entrega. Primero debes consultar con tu equipo. ¿Cómo le aclaras qué puede esperar?",
     feedback: [
@@ -108,8 +108,8 @@ const es: PremiumHomeCopy = {
   faq: {
     title: "Antes de empezar", label: "Preguntas frecuentes", cta: "Hablemos",
     items: [
-      ["¿Cómo empezamos como empresa?", "Cuéntanos cuántas personas son, qué idiomas necesitan y cuándo los usan. Te proponemos un formato, un horario y un presupuesto para tu equipo."],
-      ["¿Puedo inscribirme por mi cuenta?", "Sí. Puedes tomar clases en vivo, practicar conversación o preparar un examen. Te ayudamos a elegir según tu nivel y tus metas."],
+      ["¿Qué programa me conviene?", "Elige Langia Online para avanzar por niveles, Talkin’ Club para practicar conversación o Test Prep para preparar un examen. Para niños y adolescentes tenemos Kids & Teens."],
+      ["¿Cómo inscribo a mi equipo?", "Cuéntanos cuántas personas son, qué idiomas necesitan y cuándo los usan. Te proponemos un formato, un horario y un presupuesto para tu equipo."],
       ["¿Qué idiomas enseñan?", "Ofrecemos inglés, español, francés y portugués. Consulta los formatos y horarios disponibles para tu idioma."],
       ["¿Quién dicta las clases?", "Un profesor dirige cada clase y te da retroalimentación. Nuestra plataforma usa IA para ayudarle a preparar las clases y personalizar la práctica."],
       ["¿Tienen clases presenciales?", "Los programas corporativos pueden ser virtuales, presenciales o híbridos según la ubicación, el tamaño del grupo y la disponibilidad."],
@@ -121,9 +121,9 @@ const es: PremiumHomeCopy = {
 const pt: PremiumHomeCopy = {
   skip: "Ir para o conteúdo",
   hero: {
-    headline: "Idiomas para", lead: "", focus: "equipes globais.",
-    body: "Aulas de idiomas ao vivo para empresas e pessoas, adaptadas ao seu setor, ao seu nível e aos seus objetivos.",
-    primary: "Capacite sua equipe", secondary: "Ver programas",
+    headline: "Idiomas para", focus: "você e sua equipe.",
+    body: "Nas aulas ao vivo, seu professor ajuda você a se preparar para uma viagem, uma entrevista de emprego ou uma reunião com clientes.",
+    learners: "Para você", companies: "Para empresas",
     languages: ["Inglês", "Espanhol", "Francês", "Português"],
     caption: "Onde nossos alunos trabalham",
   },
@@ -151,8 +151,8 @@ const pt: PremiumHomeCopy = {
     ],
   },
   method: {
-    title: "Uma ligação com o cliente vira uma aula.",
-    body: "Seu professor recria com você uma situação difícil do trabalho. O Langia TailorED ajuda o professor a escolher a próxima atividade com base nas suas metas, nas aulas anteriores e no feedback recebido.",
+    title: "O que você diria?",
+    body: "Escolha uma conversa que queira praticar na aula. Seu professor faz o papel da outra pessoa, dá dicas e usa o Langia TailorED para planejar a próxima aula.",
     action: "Como ensinamos", label: "Experimente uma aula", level: "Inglês para negócios · B1",
     prompt: "Seu cliente quer saber a data de entrega. Você precisa consultar a equipe primeiro. Como deixar claro o que ele pode esperar?",
     feedback: [
@@ -166,8 +166,8 @@ const pt: PremiumHomeCopy = {
   faq: {
     title: "Antes de começar", label: "Perguntas frequentes", cta: "Fale conosco",
     items: [
-      ["Como começar na minha empresa?", "Informe o número de pessoas, os idiomas necessários e em que situações serão usados. Vamos sugerir um formato, um cronograma e um orçamento para a equipe."],
-      ["Posso me inscrever por conta própria?", "Sim. Você pode fazer aulas ao vivo, praticar conversação ou se preparar para uma prova. Ajudamos você a escolher de acordo com seu nível e seus objetivos."],
+      ["Qual programa combina comigo?", "Escolha o Langia Online para avançar por níveis, o Talkin’ Club para praticar conversação ou o Test Prep para se preparar para uma prova. Para crianças e adolescentes, temos o Kids & Teens."],
+      ["Como inscrevo minha equipe?", "Informe o número de pessoas, os idiomas necessários e em que situações serão usados. Vamos sugerir um formato, um cronograma e um orçamento para a equipe."],
       ["Quais idiomas vocês ensinam?", "Oferecemos inglês, espanhol, francês e português. Consulte os formatos e horários disponíveis para o seu idioma."],
       ["Quem dá as aulas?", "Um professor conduz cada aula e dá feedback. Nossa plataforma usa IA para ajudar o professor a planejar as aulas e personalizar a prática."],
       ["Há aulas presenciais?", "Os programas corporativos podem ser online, presenciais ou híbridos, dependendo da localização, do tamanho da turma e da disponibilidade."],
