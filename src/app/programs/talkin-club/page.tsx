@@ -46,7 +46,7 @@ export default function TalkinClubPage() {
         className="overflow-hidden"
         actions={
           <>
-            <MarketingButton href="/contact">{page.hero.primaryCta}</MarketingButton>
+            <MarketingButton href="/contact?interest=club#contact-form">{page.hero.primaryCta}</MarketingButton>
             <MarketingButton href="#pricing" variant="inverse">
               {page.hero.secondaryCta}
             </MarketingButton>
@@ -123,7 +123,7 @@ export default function TalkinClubPage() {
                   <FeatureList items={card.details} />
                 </div>
                 <div className="mt-auto pt-8">
-                  <MarketingButton className="w-full sm:w-auto" href="/contact">
+                  <MarketingButton className="w-full sm:w-auto" href="/contact?interest=club#contact-form">
                     {card.cta}
                   </MarketingButton>
                 </div>
@@ -137,7 +137,7 @@ export default function TalkinClubPage() {
 
       <FinalCTA
         body={page.finalCta.body}
-        primary={{ href: "/contact", label: page.finalCta.primaryCta }}
+        primary={{ href: "/contact?interest=club#contact-form", label: page.finalCta.primaryCta }}
         secondary={{ href: "/programs", label: page.finalCta.secondaryCta }}
         title={page.finalCta.title}
       />

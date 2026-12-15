@@ -12,13 +12,13 @@ const sizeClasses: Record<SiteButtonSize, string> = {
 
 const variantClasses: Record<SiteButtonVariant, string> = {
   primary:
-    "border border-[var(--langia-gold)] bg-[var(--langia-gold)] !text-[var(--langia-navy)] shadow-[0_14px_30px_rgba(243,183,55,0.2)] hover:border-[var(--langia-gold-hover)] hover:bg-[var(--langia-gold-hover)] hover:!text-[var(--langia-navy)]",
+    "border border-transparent bg-[var(--blue)] text-white hover:bg-[#0059be]",
   navigation:
-    "border border-[var(--langia-gold)] bg-[var(--langia-gold)] !text-[var(--langia-navy)] shadow-[0_14px_30px_rgba(243,183,55,0.2)] hover:border-[var(--langia-gold-hover)] hover:bg-[var(--langia-gold-hover)] hover:!text-[var(--langia-navy)]",
+    "border border-transparent bg-[var(--ink)] text-white hover:bg-[#05477e]",
   secondary:
-    "border border-[var(--langia-navy)]/18 bg-[var(--langia-white)] !text-[var(--langia-navy)] hover:border-[var(--langia-navy)]/35 hover:bg-[var(--langia-mist)] hover:!text-[var(--langia-navy)]",
+    "border border-[var(--langia-navy)]/25 bg-white text-[var(--ink)] hover:bg-[var(--ice)]",
   inverse:
-    "border border-transparent bg-transparent !text-white hover:bg-white/10 hover:!text-white",
+    "border border-[var(--langia-navy)]/30 bg-white/50 text-[var(--ink)] hover:bg-white",
   ghost:
     "border border-transparent bg-transparent !text-[var(--langia-navy)] hover:bg-[var(--langia-mist)] hover:!text-[var(--langia-navy)]",
 };

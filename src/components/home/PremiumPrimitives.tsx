@@ -1,52 +1,18 @@
-import type { ReactNode } from "react";
-import { LocalizedLink } from "@/components/site/LocalizedLink";
-import { ArrowIcon } from "@/components/site/MarketingPrimitives";
+import { useEffect, useRef, type ReactNode } from "react";
 
-export function Label({ children }: { children: ReactNode }) {
-  return <p className="premium-label">{children}</p>;
-}
-export function HomeAction({
-  href,
-  children,
-  secondary = false,
-}: {
-  href: string;
-  children: ReactNode;
-  secondary?: boolean;
-}) {
-  return (
-    <LocalizedLink
-      href={href}
-      className={`premium-action${secondary ? " premium-action-secondary" : ""}`}
-    >
-      {children}
-      <ArrowIcon />
-    </LocalizedLink>
-  );
-}
-export function SectionIntro({
-  label,
-  title,
-  body,
-  action,
-}: {
-  label: string;
-  title: string;
-  body?: string;
-  action?: ReactNode;
-}) {
-  return (
-    <div className="premium-intro">
-      <div>
-        <Label>{label}</Label>
-        <h2>{title}</h2>
-      </div>
-      {body || action ? (
-        <div className="premium-intro-aside">
-          {body ? <p>{body}</p> : null}
-          {action}
-        </div>
-      ) : null}
-    </div>
-  );
+export function Reveal({ children, className = "" }: { children: ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const node = ref.current;
+    if (!node || !window.IntersectionObserver || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (node.getBoundingClientRect().top < window.innerHeight) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      node.classList.add("l-arrive");
+      observer.disconnect();
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+  return <div ref={ref} className={className}>{children}</div>;
 }

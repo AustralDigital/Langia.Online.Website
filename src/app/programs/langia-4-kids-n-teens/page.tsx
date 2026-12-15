@@ -50,7 +50,7 @@ export default function LangiaForKidsAndTeensPage() {
         className="overflow-hidden"
         actions={
           <>
-            <MarketingButton href="/contact">{page.hero.primaryCta}</MarketingButton>
+            <MarketingButton href="/contact?interest=kids#contact-form">{page.hero.primaryCta}</MarketingButton>
             <MarketingButton href="#pricing" variant="inverse">
               {page.hero.secondaryCta}
             </MarketingButton>
@@ -162,7 +162,7 @@ export default function LangiaForKidsAndTeensPage() {
                   ]}
                 />
                 <div className="mt-auto pt-8">
-                  <MarketingButton className="w-full" href="/contact">
+                  <MarketingButton className="w-full" href="/contact?interest=kids#contact-form">
                     {page.pricing.cta}
                   </MarketingButton>
                 </div>
@@ -176,7 +176,7 @@ export default function LangiaForKidsAndTeensPage() {
         <SiteContainer>
           <div className="grid gap-10 rounded-[2rem] border border-[#F3B737]/35 p-7 shadow-[0_18px_55px_rgba(11,31,58,0.06)] sm:p-10 lg:grid-cols-[1fr_auto] lg:items-end lg:p-12">
             <SectionHeader body={page.schools.body} eyebrow={page.schools.eyebrow} title={page.schools.title} />
-            <MarketingButton href="/contact" variant="secondary">
+            <MarketingButton href="/contact?interest=kids#contact-form" variant="secondary">
               {page.schools.cta}
             </MarketingButton>
           </div>
@@ -187,7 +187,7 @@ export default function LangiaForKidsAndTeensPage() {
 
       <FinalCTA
         body={page.finalCta.body}
-        primary={{ href: "/contact", label: page.finalCta.primaryCta }}
+        primary={{ href: "/contact?interest=kids#contact-form", label: page.finalCta.primaryCta }}
         secondary={{ href: "/programs", label: page.finalCta.secondaryCta }}
         title={page.finalCta.title}
       />

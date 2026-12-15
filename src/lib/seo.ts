@@ -24,9 +24,9 @@ type SeoCopy = Record<SiteLanguage, { title: string; description: string }>;
 
 const seoCopy: Record<PublicPagePath, SeoCopy> = {
   "/": {
-    es: { title: "Langia | Inglés para quienes van más allá", description: "Clases de idiomas en vivo con excelentes profesores y Langia TailorED: aprendizaje adaptado a tus metas, tu profesión y tu nivel." },
-    pt: { title: "Langia | Inglês para quem vai mais longe", description: "Aulas de idiomas ao vivo com excelentes professores e Langia TailorED: aprendizagem adaptada às suas metas, sua profissão e seu nível." },
-    en: { title: "Langia | English for people going places", description: "Live language learning with exceptional teachers and Langia TailorED. Personalized around your goals, industry, level, and the way you communicate." },
+    es: { title: "Langia | Idiomas para empresas y personas", description: "Capacita a tu equipo o estudia por tu cuenta con profesores en vivo. Inglés, español, francés y portugués para tu trabajo y tus metas." },
+    pt: { title: "Langia | Idiomas para empresas e pessoas", description: "Capacite sua equipe ou estude por conta própria com professores ao vivo. Inglês, espanhol, francês e português para seu trabalho e seus objetivos." },
+    en: { title: "Langia | Language training for teams and individuals", description: "Live language classes for companies and individuals. Learn English, Spanish, French or Portuguese with a teacher who understands your industry and goals." },
   },
   "/about": {
     es: { title: "Sobre Langia | Aprendizaje humano con apoyo de IA", description: "Conoce cómo Langia combina enseñanza en vivo, orientación humana y tecnología útil para aprender idiomas con claridad." },
@@ -92,10 +92,10 @@ const seoCopy: Record<PublicPagePath, SeoCopy> = {
 
 const openGraphLocales: Record<SiteLanguage, string> = { es: "es_ES", pt: "pt_BR", en: "en_US" };
 export const defaultSocialImage = {
-  url: "/images/langia-editorial/hero.webp",
-  width: 1536,
-  height: 1024,
-  alt: "English for people going places — Langia Language Solutions",
+  url: "/images/langia-editorial/skyline.webp",
+  width: 1774,
+  height: 887,
+  alt: "Langia Language Solutions",
 };
 
 export function getSiteUrl() {

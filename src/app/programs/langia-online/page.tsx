@@ -50,7 +50,7 @@ export default function LangiaOnlinePage() {
         className="overflow-hidden"
         actions={
           <>
-            <MarketingButton href="/contact">{page.hero.primaryCta}</MarketingButton>
+            <MarketingButton href="/contact?interest=online#contact-form">{page.hero.primaryCta}</MarketingButton>
             <MarketingButton href="#pricing" variant="inverse">
               {page.hero.secondaryCta}
             </MarketingButton>
@@ -134,7 +134,7 @@ export default function LangiaOnlinePage() {
                   ]}
                 />
                 <div className="mt-auto pt-8">
-                  <MarketingButton className="w-full" href="/contact">
+                  <MarketingButton className="w-full" href="/contact?interest=online#contact-form">
                     {page.pricing.cta}
                   </MarketingButton>
                 </div>
@@ -148,7 +148,7 @@ export default function LangiaOnlinePage() {
 
       <FinalCTA
         body={page.finalCta.body}
-        primary={{ href: "/contact", label: page.finalCta.primaryCta }}
+        primary={{ href: "/contact?interest=online#contact-form", label: page.finalCta.primaryCta }}
         secondary={{ href: "/programs", label: page.finalCta.secondaryCta }}
         title={page.finalCta.title}
       />

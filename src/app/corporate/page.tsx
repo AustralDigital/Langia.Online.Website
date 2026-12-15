@@ -1,301 +1,146 @@
 "use client";
 
-import {
-  EditorialHeading,
-  FAQList,
-  FeatureList,
-  FinalCTA,
-  MarketingButton,
-  MarketingSection,
-  PageHero,
-  ProcessSteps,
-  SectionHeader,
-  SiteContainer,
-} from "@/components/site/MarketingPrimitives";
+import Image from "next/image";
+import { useState } from "react";
+import { Reveal } from "@/components/home/PremiumPrimitives";
+import { Action, Icon, Wave } from "@/components/site/Brand";
+import { PageHero } from "@/components/site/MarketingPrimitives";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteNavbar } from "@/components/site/SiteNavbar";
 import { commonContent } from "@/content/common";
-import { pagesContent, type CorporatePageContent, type PageBlock } from "@/content/pages";
+import { pagesContent } from "@/content/pages";
 import { useSiteLanguage } from "@/hooks/useSiteLanguage";
-import { defaultLanguage, type SiteLanguage } from "@/lib/language";
 
-const corporateImageAlt: Record<SiteLanguage, string> = {
-  es: "Profesional presentando con confianza ante un equipo internacional",
-  pt: "Profissional apresentando com confiança para uma equipe internacional",
-  en: "A professional presenting confidently to an international team",
+const images = [
+  "/images/marketing-2026/programs/langia-online-global-presentation.webp",
+  "/images/marketing-2026/shared/about-human-led-design.webp",
+  "/images/marketing-2026/editorial/choose-english-program-destinations.webp",
+  "/images/marketing-2026/shared/independent-educator-remote-work.webp",
+];
+const interests = ["corporate", "translation", "localization", "interpreting"];
+const proposal = "/contact?interest=corporate#contact-form";
+
+const businessCopy = {
+  en: {
+    hero: "Language training for the work your team does.",
+    body: "From sales calls to technical support, your team practices the conversations you need them to handle. You get a clear view of attendance, progress and teacher feedback.",
+    alt: "A team reviewing an architectural model together",
+    services: "Choose the support you need.",
+    plan: "From the first assessment to your first report.",
+    explore: "What’s in a training plan?",
+    example: "Try a sample lesson",
+  },
+  es: {
+    hero: "Idiomas para el día a día de tu equipo.",
+    body: "Desde llamadas de ventas hasta soporte técnico, tu equipo practica las conversaciones que necesita dominar. Tú recibes informes de asistencia, avances y comentarios de los profesores.",
+    alt: "Un equipo revisa una maqueta de arquitectura",
+    services: "Elige el servicio que necesitas.",
+    plan: "De la evaluación inicial al primer informe.",
+    explore: "¿Qué incluye un plan de formación?",
+    example: "Prueba una clase",
+  },
+  pt: {
+    hero: "Idiomas para o dia a dia da sua equipe.",
+    body: "De ligações de vendas a suporte técnico, sua equipe pratica as conversas que precisa dominar. Você recebe relatórios de presença, progresso e feedback dos professores.",
+    alt: "Uma equipe avalia uma maquete de arquitetura",
+    services: "Escolha o serviço que você precisa.",
+    plan: "Da avaliação inicial ao primeiro relatório.",
+    explore: "O que faz parte do plano de treinamento?",
+    example: "Experimente uma aula",
+  },
 };
 
-function getContent(language: SiteLanguage): CorporatePageContent {
-  const content = pagesContent[language].corporate.corporatePage;
-
-  if (!content) {
-    throw new Error("Corporate page content is missing.");
-  }
-
-  return content;
-}
-
-function EditorialList({ items }: { items: readonly PageBlock[] }) {
-  return (
-    <div className="editorial-panels border-t border-[#0B1F3A]/18">
-      {items.map((item, index) => (
-        <article
-          key={item.title}
-          className={`grid gap-5 border-b border-[#0B1F3A]/18 py-8 sm:grid-cols-[3.5rem_1fr] sm:gap-7 ${
-            index % 2 === 1 ? "lg:ml-14" : "lg:mr-14"
-          }`}
-        >
-          <span className="pt-1 text-sm font-semibold tabular-nums text-[#0068B8]">
-            {String(index + 1).padStart(2, "0")}
-          </span>
-          <div>
-            <EditorialHeading as="h3" size="card">
-              {item.title}
-            </EditorialHeading>
-            <p className="mt-4 max-w-xl text-base leading-8 text-[#42566E]">{item.body}</p>
-          </div>
-        </article>
-      ))}
-    </div>
-  );
-}
-
-function Hero({ language, page }: { language: SiteLanguage; page: CorporatePageContent }) {
-  return (
-    <PageHero
-      tone="mist"
-      eyebrow={page.hero.eyebrow}
-      title={page.hero.title}
-      body={page.hero.body}
-      actions={
-        <>
-          <MarketingButton href="/contact">{page.hero.primaryCta}</MarketingButton>
-          <MarketingButton href="#services" variant="inverse">
-            {page.hero.secondaryCta}
-          </MarketingButton>
-        </>
-      }
-      image={{ src: "/images/marketing-2026/corporate/global-team-presentation.webp", alt: corporateImageAlt[language] }}
-      facts={page.hero.quickFacts}
-    />
-  );
-}
-
-function Overview({ page }: { page: CorporatePageContent }) {
-  return (
-    <MarketingSection tone="white">
-      <SiteContainer>
-        <div className="grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
-          <SectionHeader eyebrow={page.overview.eyebrow} title={page.overview.title} body={page.overview.body} />
-          <EditorialList items={page.overview.cards} />
-        </div>
-      </SiteContainer>
-    </MarketingSection>
-  );
-}
-
-function SplitContentSection({
-  body,
-  eyebrow,
-  items,
-  title,
-  tone,
-}: {
-  body: string;
-  eyebrow: string;
-  items: readonly PageBlock[];
-  title: string;
-  tone: "white" | "mist";
-}) {
-  return (
-    <MarketingSection tone={tone}>
-      <SiteContainer>
-        <div className="grid gap-14 lg:grid-cols-[0.82fr_1.18fr] lg:gap-24">
-          <SectionHeader eyebrow={eyebrow} title={title} body={body} />
-          <EditorialList items={items} />
-        </div>
-      </SiteContainer>
-    </MarketingSection>
-  );
-}
-
-function Tailored({ page }: { page: CorporatePageContent }) {
-  return (
-    <MarketingSection
-      tone="mist"
-
-    >
-      <SiteContainer>
-        <div className="grid gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-end lg:gap-24">
-          <SectionHeader eyebrow={page.tailored.eyebrow} title={page.tailored.title} body={page.tailored.body} />
-          <FeatureList items={page.tailored.bullets} />
-        </div>
-      </SiteContainer>
-    </MarketingSection>
-  );
-}
-
-function Process({ page }: { page: CorporatePageContent }) {
-  return (
-    <MarketingSection tone="mist">
-      <SiteContainer>
-        <div className="grid gap-14 lg:grid-cols-[0.78fr_1.22fr] lg:gap-24">
-          <SectionHeader eyebrow={page.process.eyebrow} title={page.process.title} body={page.process.body} />
-          <ProcessSteps items={page.process.steps} />
-        </div>
-      </SiteContainer>
-    </MarketingSection>
-  );
-}
-
-function UseCases({ page, language }: { page: CorporatePageContent; language: SiteLanguage }) {
-  const common = commonContent[language];
-
-  return (
-    <MarketingSection tone="white">
-      <SiteContainer>
-        <div className="grid gap-14 lg:grid-cols-[0.78fr_1.22fr] lg:gap-24">
-          <SectionHeader eyebrow={page.useCases.eyebrow} title={page.useCases.title} body={page.useCases.body} />
-          <div className="grid gap-12 md:grid-cols-2">
-            <div>
-              <EditorialHeading as="h3" size="card">
-                {common.useCases}
-              </EditorialHeading>
-              <ul className="mt-6 border-t border-[#0B1F3A]/16">
-                {page.useCases.useCases.map((item) => (
-                  <li key={item} className="border-b border-[#0B1F3A]/16 py-4 text-base font-semibold leading-7 text-[#0B1F3A]">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <EditorialHeading as="h3" size="card">
-                {common.industries}
-              </EditorialHeading>
-              <ul className="mt-6 border-t border-[#0B1F3A]/16">
-                {page.useCases.industries.map((item) => (
-                  <li key={item} className="border-b border-[#0B1F3A]/16 py-4 text-base font-semibold leading-7 text-[#0B1F3A]">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </SiteContainer>
-    </MarketingSection>
-  );
-}
-
-function Formats({ page }: { page: CorporatePageContent }) {
-  return (
-    <MarketingSection tone="mist">
-      <SiteContainer>
-        <div className="grid gap-14 lg:grid-cols-[0.82fr_1.18fr] lg:gap-24">
-          <SectionHeader eyebrow={page.formats.eyebrow} title={page.formats.title} body={page.formats.body} />
-          <div>
-            <EditorialList items={page.formats.cards} />
-            <ul className="mt-10 flex flex-wrap border-y border-[#0B1F3A]/16">
-              {page.formats.delivery.map((item, index) => (
-                <li
-                  key={item}
-                  className={`py-5 pr-8 text-base font-semibold text-[#0B1F3A] ${index > 0 ? "border-l border-[#0B1F3A]/16 pl-8" : ""}`}
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </SiteContainer>
-    </MarketingSection>
-  );
-}
-
-function Proposal({ page }: { page: CorporatePageContent }) {
-  return (
-    <MarketingSection
-      tone="white"
-
-    >
-      <SiteContainer>
-        <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-20">
-          <SectionHeader eyebrow={page.proposal.eyebrow} title={page.proposal.title} body={page.proposal.body} />
-          <MarketingButton href="/contact">{page.proposal.cta}</MarketingButton>
-        </div>
-      </SiteContainer>
-    </MarketingSection>
-  );
-}
-
-function Faq({ page }: { page: CorporatePageContent }) {
-  return (
-    <MarketingSection tone="white">
-      <SiteContainer>
-        <div className="grid gap-14 lg:grid-cols-[0.72fr_1.28fr] lg:gap-24">
-          <SectionHeader eyebrow={page.faq.eyebrow} title={page.faq.title} />
-          <FAQList items={page.faq.items} />
-        </div>
-      </SiteContainer>
-    </MarketingSection>
-  );
-}
-
 export default function CorporatePage() {
-  const { language } = useSiteLanguage(defaultLanguage);
-  const page = getContent(language);
+  const { language } = useSiteLanguage();
+  const [selected, setSelected] = useState(0);
+  const page = pagesContent[language].corporate.corporatePage;
+  if (!page) throw new Error("Missing corporate copy");
+  const copy = businessCopy[language];
+  const common = commonContent[language];
+  const current = page.services.cards[selected];
 
-  return (
-    <main className="langia-page min-h-screen bg-white text-[#0B1F3A]">
-      <SiteNavbar variant="overlay" language={language} />
-      <Hero language={language} page={page} />
-      <Overview page={page} />
-      <SplitContentSection
-        eyebrow={page.who.eyebrow}
-        title={page.who.title}
-        body={page.who.body}
-        items={page.who.cards}
-        tone="mist"
-      />
-      <MarketingSection
-        id="services"
-        tone="white"
-
-      >
-        <SiteContainer>
-          <div className="grid gap-14 lg:grid-cols-[0.82fr_1.18fr] lg:gap-24">
-            <SectionHeader eyebrow={page.services.eyebrow} title={page.services.title} body={page.services.body} />
-            <EditorialList items={page.services.cards} />
+  return <div className="l-corporate">
+    <SiteNavbar language={language} />
+    <main className="langia-page">
+      <PageHero eyebrow={page.hero.eyebrow} title={copy.hero} body={copy.body}
+        actions={<>
+          <Action href={proposal} icon="diagonal">{page.hero.primaryCta}</Action>
+          <Action href="#services" tone="glass" icon="down">{page.hero.secondaryCta}</Action>
+        </>}
+        image={{src:"/images/marketing-2026/corporate/global-team-presentation.webp",alt:copy.alt}}
+        facts={page.hero.quickFacts} />
+      <section id="services" className="l-section">
+        <Reveal className="l-wrap">
+          <p className="l-kicker"><Wave/>{page.services.eyebrow}</p>
+          <h2>{copy.services}</h2>
+          <div className="l-selector" role="group" aria-label={page.services.eyebrow}>
+            {page.services.cards.map((card, i) =>
+              <button key={card.title} type="button" aria-pressed={selected === i}
+                aria-controls="service-detail" onClick={() => setSelected(i)}>{card.title}</button>
+            )}
           </div>
-        </SiteContainer>
-      </MarketingSection>
-      <SplitContentSection
-        eyebrow={page.training.eyebrow}
-        title={page.training.title}
-        body={page.training.body}
-        items={page.training.cards}
-        tone="white"
-      />
-      <Tailored page={page} />
-      <SplitContentSection
-        eyebrow={page.tracking.eyebrow}
-        title={page.tracking.title}
-        body={page.tracking.body}
-        items={page.tracking.cards}
-        tone="white"
-      />
-      <Process page={page} />
-      <UseCases page={page} language={language} />
-      <Formats page={page} />
-      <Proposal page={page} />
-      <Faq page={page} />
-      <FinalCTA
-        title={page.finalCta.title}
-        body={page.finalCta.body}
-        primary={{ href: "/contact", label: page.finalCta.primaryCta }}
-      />
-      <SiteFooter />
+          <div className="l-service" id="service-detail" aria-live="polite">
+            <div className="l-service-photo">
+              <Image key={images[selected]} src={images[selected]} alt="" fill sizes="(max-width: 760px) 100vw, 43vw"/>
+            </div>
+            <div className="l-service-detail" key={selected}>
+              <h3>{current.title}</h3>
+              <p>{current.body}</p>
+              <Action href={`/contact?interest=${interests[selected]}#contact-form`} icon="diagonal">{page.proposal.cta}</Action>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+      <section className="l-section l-process">
+        <Reveal className="l-wrap">
+          <p className="l-kicker"><Wave />{page.process.eyebrow}</p>
+          <h2>{copy.plan}</h2>
+          <ol>{page.process.steps.map((item,i) => <li key={item.title}>
+            <span>0{i+1}</span><h3>{item.title}</h3><p>{item.body}</p>
+          </li>)}</ol>
+          <Action href="/#global-english" tone="white">{copy.example}</Action>
+        </Reveal>
+      </section>
+      <section className="l-section">
+        <Reveal className="l-wrap l-questions">
+          <div>
+            <p className="l-kicker"><Wave/>Langia TailorED</p>
+            <h2>{copy.explore}</h2>
+            <p>{page.tailored.body}</p>
+          </div>
+          <div>
+            {[page.who, page.formats, page.training, page.tracking].map(section =>
+              <details key={section.title} name="plan">
+                <summary>{section.eyebrow}<Icon name="plus"/></summary>
+                <p>{section.body}</p>
+                {section === page.formats && <p>{page.formats.delivery.join(" · ")}</p>}
+                <ul>{section.cards.map(item =>
+                  <li key={item.title}><strong>{item.title}</strong> — {item.body}</li>
+                )}</ul>
+              </details>)}
+            <details name="plan">
+              <summary>{page.useCases.eyebrow}<Icon name="plus"/></summary>
+              <p><strong>{common.useCases}</strong><br/>{page.useCases.useCases.join(" · ")}</p>
+              <p><strong>{common.industries}</strong><br/>{page.useCases.industries.join(" · ")}</p>
+            </details>
+          </div>
+        </Reveal>
+      </section>
+      <section className="l-section l-business-faq">
+        <Reveal className="l-wrap l-questions">
+          <div><p className="l-kicker"><Wave/>{page.faq.eyebrow}</p><h2>{page.faq.title}</h2></div>
+          <div>{page.faq.items.map(item => <details key={item.title} name="faq">
+            <summary>{item.title}<Icon name="plus"/></summary><p>{item.body}</p>
+          </details>)}</div>
+        </Reveal>
+      </section>
+      <section className="l-closing">
+        <Reveal className="l-wrap">
+          <div><h2>{page.finalCta.title}</h2><p>{page.proposal.body}</p></div>
+          <Action href={proposal} icon="diagonal">{page.proposal.cta}</Action>
+        </Reveal>
+      </section>
     </main>
-  );
+    <SiteFooter />
+  </div>;
 }

@@ -3,19 +3,11 @@ import { Plus_Jakarta_Sans, Poppins } from "next/font/google";
 import { headers } from "next/headers";
 
 import { Analytics } from "@/components/seo/Analytics";
-import { languageAlternates } from "@/lib/seo";
+import { defaultSocialImage, languageAlternates, pageSeoCopy } from "@/lib/seo";
 import "./globals.css";
 import "./premium-home.css";
 
-const defaultTitle = "Langia | English for people going places";
-const defaultDescription =
-  "Live language learning with exceptional teachers and Langia TailorED, personalized around your goals, your industry, and your level.";
-const defaultSocialImage = {
-  url: "/images/langia-editorial/hero.webp",
-  width: 1536,
-  height: 1024,
-  alt: "A professional preparing for an international opportunity",
-};
+const { title: defaultTitle, description: defaultDescription } = pageSeoCopy("en", "/");
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",

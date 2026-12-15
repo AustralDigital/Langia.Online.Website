@@ -44,7 +44,7 @@ export default function TestPrepPage() {
         className="overflow-hidden"
         actions={
           <>
-            <MarketingButton href="/contact">{page.hero.primaryCta}</MarketingButton>
+            <MarketingButton href="/contact?interest=exam#contact-form">{page.hero.primaryCta}</MarketingButton>
             <MarketingButton href="#pricing" variant="inverse">
               {page.hero.secondaryCta}
             </MarketingButton>
@@ -146,7 +146,7 @@ export default function TestPrepPage() {
                 </p>
                 <p className="mt-6 text-base leading-8 text-[#52657A]">{card.body}</p>
                 <div className="mt-auto pt-8">
-                  <MarketingButton className="w-full sm:w-auto" href="/contact">
+                  <MarketingButton className="w-full sm:w-auto" href="/contact?interest=exam#contact-form">
                     {page.pricing.cta}
                   </MarketingButton>
                 </div>
@@ -163,7 +163,7 @@ export default function TestPrepPage() {
 
       <FinalCTA
         body={page.finalCta.body}
-        primary={{ href: "/contact", label: page.finalCta.primaryCta }}
+        primary={{ href: "/contact?interest=exam#contact-form", label: page.finalCta.primaryCta }}
         secondary={{ href: "/programs", label: page.finalCta.secondaryCta }}
         title={page.finalCta.title}
       />

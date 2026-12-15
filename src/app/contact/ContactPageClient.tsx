@@ -153,8 +153,21 @@ function buildWhatsAppMessage(page: ContactPageContent, form: ContactFormState) 
   ].join("\n");
 }
 
-function ContactForm({ language, page }: { language: SiteLanguage; page: ContactPageContent }) {
-  const [form, setForm] = useState<ContactFormState>(initialFormState);
+// Each translated contact form uses the same option order.
+const interestKeys = [
+  "level", "online", "club", "exam", "kids",
+  "corporate", "translation", "localization", "interpreting",
+];
+
+function ContactForm({ language, page, interest }: {
+  language: SiteLanguage;
+  page: ContactPageContent;
+  interest?: string;
+}) {
+  const [form, setForm] = useState<ContactFormState>(() => {
+    const index = interestKeys.indexOf(interest ?? "");
+    return { ...initialFormState, interest: index < 0 ? "" : String(index) };
+  });
   const [errors, setErrors] = useState<Partial<Record<RequiredField, FieldError>>>({});
   const [status, setStatus] = useState<FormStatus>("idle");
   const ui = formUiCopy[language];
@@ -437,7 +450,7 @@ function ContactForm({ language, page }: { language: SiteLanguage; page: Contact
   );
 }
 
-export default function ContactPageClient() {
+export default function ContactPageClient({ interest }: {interest?: string} = {}) {
   const { language } = useSiteLanguage(defaultLanguage);
   const page = getContactContent(language);
 
@@ -456,7 +469,7 @@ export default function ContactPageClient() {
 
         <MarketingSection tone="white">
           <SiteContainer className="grid gap-14 lg:grid-cols-[1.18fr_.82fr] lg:items-start lg:gap-20">
-            <ContactForm language={language} page={page} />
+            <ContactForm key={interest} language={language} page={page} interest={interest} />
             <aside aria-label={page.hero.eyebrow} className="lg:sticky lg:top-32">
               <SectionEyebrow>{page.hero.eyebrow}</SectionEyebrow>
               <EditorialHeading as="h2" className="mt-7 max-w-[13ch]" size="secondary">

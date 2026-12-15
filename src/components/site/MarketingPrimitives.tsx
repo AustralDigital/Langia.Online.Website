@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Wave } from "./Brand";
 import { LocalizedLink as Link } from "@/components/site/LocalizedLink";
 import type { ReactNode } from "react";
 
@@ -78,7 +79,7 @@ export function MarketingSection({
     <section
       id={id}
       data-tone={tone}
-      className={`marketing-section scroll-mt-28 px-5 py-24 sm:px-8 sm:py-32 lg:px-12 ${tones[tone]} ${className}`}
+      className={`marketing-section px-5 sm:px-8 lg:px-12 ${tones[tone]} ${className}`}
     >
       {children}
     </section>
@@ -176,7 +177,7 @@ export function MarketingButton({
   variant?: SiteButtonVariant;
 }) {
   return (
-    <Link href={href} className={siteButtonClass({ className, size: "md", variant })}>
+    <Link href={href} className={siteButtonClass({ className: `l-action site-action site-action--${variant} ${className}`, size: "md", variant })}>
       {children}
       <ArrowIcon />
     </Link>
@@ -202,35 +203,31 @@ export function PageHero({
   title: ReactNode;
   tone?: MarketingTone;
 }) {
-  const inverse = Boolean(image) || tone === "signal";
-
   return (
-    <section className={`page-hero ${image ? "page-hero-photo" : "page-hero-editorial"} ${inverse ? "bg-[var(--langia-navy)] text-white" : "bg-[var(--langia-mist)] text-[var(--langia-navy)]"} ${className}`}>
-      {image ? (
-        <div className="absolute inset-0 overflow-hidden rounded-[inherit]">
-          <Image src={image.src} alt={image.alt} fill priority sizes="100vw" className={`object-cover ${image.mobileSrc ? "hidden sm:block" : ""}`} style={{ objectPosition: image.position ?? "65% center" }} />
-          {image.mobileSrc ? <Image src={image.mobileSrc} alt="" fill priority sizes="100vw" className="object-cover sm:hidden" /> : null}
-          <div className="page-hero-shade absolute inset-0" />
-        </div>
-      ) : null}
-      <SiteContainer className="relative flex flex-1 flex-col">
-        <div className="page-hero-copy">
-          <SectionEyebrow inverse={inverse}>{eyebrow}</SectionEyebrow>
-          <EditorialHeading as="h1" className="page-hero-title mt-8" inverse={inverse} size="hero">{title}</EditorialHeading>
-          <div className={`page-hero-body mt-7 max-w-[34rem] text-base leading-8 ${inverse ? "text-white/85" : "text-[var(--langia-muted)]"}`}>{body}</div>
-          {actions ? <div className="page-hero-actions mt-8 flex flex-wrap items-center gap-4 sm:gap-6">{actions}</div> : null}
+    <section className={`l-page-start ${className}`} data-tone={tone}>
+      <div className="l-wrap">
+        <div className={image ? "l-page-grid" : "l-page-intro"}>
+          <div className="l-page-copy">
+            <div className="l-kicker"><Wave/>{eyebrow}</div>
+            <h1>{title}</h1>
+            <div className="l-page-body">{body}</div>
+            {actions && <div className="l-actions">{actions}</div>}
+          </div>
+          {image && (
+            <div className="l-page-media">
+              <Image fill priority sizes="(max-width: 800px) 90vw, 43vw"
+                src={image.src} alt={image.alt} style={{objectPosition: image.position}}
+                className={image.mobileSrc ? "hidden sm:block" : ""} />
+              {image.mobileSrc && <Image fill priority sizes="90vw" src={image.mobileSrc} alt={image.alt} className="sm:hidden" />}
+            </div>
+          )}
         </div>
         {facts?.length ? (
-          <ul className={`page-hero-facts mt-auto grid gap-x-8 pt-12 sm:grid-cols-2 lg:grid-cols-4 ${inverse ? "text-white" : "text-[var(--langia-navy)]"}`}>
-            {facts.map((fact, index) => (
-              <li key={fact} className={`border-t py-5 text-sm font-medium leading-6 ${inverse ? "border-white/30" : "border-[var(--langia-border)]"}`}>
-                <span className={`mb-3 block text-xs tabular-nums ${inverse ? "text-white/60" : "text-[var(--langia-blue-ink)]"}`}>{String(index + 1).padStart(2, "0")}</span>
-                {fact}
-              </li>
-            ))}
+          <ul className="l-page-facts">
+            {facts.map(fact => <li key={fact}><CheckIcon />{fact}</li>)}
           </ul>
         ) : null}
-      </SiteContainer>
+      </div>
     </section>
   );
 }
